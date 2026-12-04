@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Railway Reservation System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            🚆 RailBook
+        </div>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#booking">Book Ticket</a>
+            <a href="#reservations">Reservations</a>
+            <a href="#waiting">Waiting List</a>
+        </nav>
+    </header>
+
+
+    <!-- Main Dashboard -->
+    <main class="container" id="dashboard">
+
+        <section class="welcome">
+            <div>
+                <h1>Railway Reservation System</h1>
+                <p>Manage train bookings and waiting lists easily.</p>
+            </div>
+
+            <div class="train-icon">🚆</div>
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Bookings</h3>
+                <p id="totalBookings">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Confirmed Tickets</h3>
+                <p id="confirmedTickets">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Waiting Passengers</h3>
+                <p id="waitingPassengers">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- Booking Form -->
+        <section class="panel" id="booking">
+
+            <h2>🎫 Book Your Ticket</h2>
+
+            <form id="bookingForm">
+
+                <div class="form-group">
+                    <label for="passengerName">
+                        Passenger Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="passengerName"
+                        placeholder="Enter passenger name"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter phone number"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="train">
+                        Select Train
+                    </label>
+
+                    <select id="train" required>
+                        <option value="">Loading trains...</option>
+                    </select>
+                </div>
+
+
+                <button type="submit" class="primary-btn">
+                    Book Ticket
+                </button>
+
+            </form>
+
+            <div id="bookingMessage" class="message"></div>
+
+        </section>
+
+
+        <!-- Reservations -->
+        <section class="panel" id="reservations">
+
+            <div class="section-heading">
+                <h2>Confirmed Reservations</h2>
+
+                <button class="refresh-btn" onclick="loadData()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Passenger</th>
+                            <th>Train</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reservationTable">
+                        <tr>
+                            <td colspan="5">
+                                No reservations loaded yet.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- Waiting List -->
+        <section class="panel" id="waiting">
+
+            <h2>⏳ Waiting List </h2>
+
+        
+
+            <div class="table-container">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>Booking ID</th>
+                            <th>Passenger</th>
+                            <th>Train</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="waitingTable">
+                        <tr>
+                            <td colspan="6">
+                                No waiting passengers.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            Railway Reservation & Waiting List Management System
+        </p>
+
+        <p>DSA Project | Queue Data Structure</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
